@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diabetes Prediction</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #e3f2fd, #bbdefb, #90caf9, #64b5f6);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .bg-diabetes {
+      position: absolute;
+      top: 10%;
+      left: 5%;
+      width: 250px;
+      opacity: 100;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .bg-diabetes-2 {
+      position: absolute;
+      bottom: 10%;
+      right: 5%;
+      width: 280px;
+      opacity: 100;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      max-width: 500px;
+      width: 90%;
+      animation: fadeInUp 1.2s ease-out;
+    }
+    @keyframes fadeInUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #0f52ba;
+      font-size: 2rem;
+      animation: slideIn 1.5s ease-out;
+    }
+    @keyframes slideIn {
+      0% {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+    input {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      width: 100%;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    input:focus {
+      border-color: #0f52ba;
+      outline: none;
+    }
+    button {
+      background: linear-gradient(to right, #0f52ba, #1e90ff);
+      color: white;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(15, 82, 186, 0.4);
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(15, 82, 186, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(15, 82, 186, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(15, 82, 186, 0); }
+    }
+    .result {
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #004d40;
+    }
+    .help-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #0f52ba;
+      color: white;
+      padding: 0.8rem 1rem;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      z-index: 1000;
+      animation: bounce 2s infinite;
+      border: none;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.5rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      .help-btn {
+        padding: 0.6rem 0.8rem;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img src="{{ url_for('static', filename='klipartz.com (3).png') }}" alt="diabetes icon" class="bg-diabetes" />
+  <img src="{{ url_for('static', filename='klipartz.com (4).png') }}" alt="glucose meter" class="bg-diabetes-2" />
+  <div class="container">
+    <h2><i class="fas fa-notes-medical"></i> Diabetes Prediction</h2>
+    <form id="predictForm">
+      <input type="number" step="any" name="Pregnancies" placeholder="Pregnancies" required />
+      <input type="number" step="any" name="Glucose" placeholder="Glucose" required />
+      <input type="number" step="any" name="BloodPressure" placeholder="Blood Pressure" required />
+      <input type="number" step="any" name="SkinThickness" placeholder="Skin Thickness" required />
+      <input type="number" step="any" name="Insulin" placeholder="Insulin" required />
+      <input type="number" step="any" name="BMI" placeholder="BMI" required />
+      <input type="number" step="any" name="DiabetesPedigreeFunction" placeholder="Diabetes Pedigree Function" required />
+      <input type="number" step="any" name="Age" placeholder="Age" required />
+      <button type="submit"><i class="fas fa-stethoscope"></i> Predict</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <button class="help-btn" title="Need Help?">
+    <i class="fas fa-question"></i>
+  </button>
+
+  <script>
+    const form = document.getElementById("predictForm");
+    const resultDiv = document.getElementById("result");
+    const helpBtn = document.querySelector(".help-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = {};
+
+      formData.forEach((value, key) => {
+        data[key] = parseFloat(value);
+      });
+
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+
+        const result = await response.json();
+        resultDiv.textContent = result.prediction === 1
+          ? "Prediction: You may have diabetes."
+          : "Prediction: You are unlikely to have diabetes.";
+      } catch (error) {
+        resultDiv.textContent = "An error occurred during prediction.";
+        console.error(error);
+      }
+    });
+
+    helpBtn.addEventListener("click", () => {
+      alert("Enter your medical information in the fields and click 'Predict' to see the result.");
+    });
+  </script>
+</body>
+</html>
